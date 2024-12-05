@@ -5,7 +5,6 @@
 - [Third-party query interfaces]([en]Third‐party-query-interfaces)
 
 
-
 ---
 # Native service API
 TODO

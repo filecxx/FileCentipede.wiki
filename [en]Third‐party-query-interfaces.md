@@ -58,6 +58,7 @@ You can execute HTTP requests to retrieve the download address list from other s
 
 #### Global variables:
 ```js
+
 Page = {
     cookie: String,           //The cookie from current page
     user_agent: String,       //The user agent from current page
@@ -74,6 +75,15 @@ Page = {
 }
 ```
 
+#### Global objects:
+
+```js
+
+Base64 = {
+    encode: function(String), //base64 utf8 encode 
+    decode: function(String)  //base64 utf8 decode
+}
+```
 
 #### return:
 A successful return value is an Object that includes the properties files, videos, and audios, all of which must be of type Array. Even if these Arrays contain only a single entry, if an Array is empty, the corresponding category label will not be created in the download list window.
@@ -89,10 +99,24 @@ The download address values contained in the Arrays are Object objects. Please r
     max_connections: Number, //(optional): How many connections should the download manager establish to download this file. (Invalid for the browser builtin download manager) 
     header: Object           //(optional): The HTTP request headers for the file, represented as a key-value object. This typically includes fields such as `referer`, `user-agent`, and `cookie`.
 }
+```
 
+**_about cookie:_**
+
+If you want to include cookies in the HTTP headers, in addition to using a custom string, you can simply set it to true to allow the browser to automatically detect the cookies for the corresponding URL. 
+
+For example:
+```js
+{
+    url: "http://127.0.0.1/1.txt",
+    header:{
+        cookie: true //or, you could use the Page.cookie to get the cookie from the current web page.
+    }
+}
 ```
 
 
+---
 #### Code example:
 ````js
 videos = [
