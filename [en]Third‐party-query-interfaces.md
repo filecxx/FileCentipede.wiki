@@ -56,12 +56,32 @@ If the script returns a value using the return keyword, and that value is an Obj
 You can execute HTTP requests to retrieve the download address list from other servers, or use DOM manipulation to extract the download address list from the current webpage.
 
 
-#### Global variables:
+---
+#### Global functions:
+```js
+copy_to_clipboard(String)
+```
+
+---
+#### Global objects:
+
+#### [localStorage](https://developer.mozilla.org/docs/Web/API/Window/localStorage)
+#### [sessionStorage](https://developer.mozilla.org/docs/Web/API/Window/sessionStorage)
+
+#### Base64
+```js
+
+Base64 = {
+    encode: function(String), //base64 utf8 encode 
+    decode: function(String)  //base64 utf8 decode
+}
+```
+#### Page
 ```js
 
 Page = {
-    cookie: String,           //The cookie from current page
-    user_agent: String,       //The user agent from current page
+    cookie: String,           //Current page cookie
+    user_agent: String,       //Current page user agent
     progress: Function(text), //This is an invokable function. when you call this function, it will update the "Loading" text.
     url: String,              //Current page url string
     protocol: String,         //Current page url.protocol
@@ -75,15 +95,19 @@ Page = {
 }
 ```
 
-#### Global objects:
+### ui
+```js
+ui.alert(text,title = "",type = "information")
+```
 
 ```js
-
-Base64 = {
-    encode: function(String), //base64 utf8 encode 
-    decode: function(String)  //base64 utf8 decode
-}
+ui.prompt(text,title = "",default_value = "")
 ```
+
+```js
+ui.confirm(text,title = "")
+```
+
 
 #### return:
 A successful return value is an Object that includes the properties files, videos, and audios, all of which must be of type Array. Even if these Arrays contain only a single entry, if an Array is empty, the corresponding category label will not be created in the download list window.
